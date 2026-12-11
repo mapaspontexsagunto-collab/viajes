@@ -463,10 +463,15 @@ function showInvite(){
 const KNOWN_TRIPS_KEY = 'cuentas-viaje-known-trips';
 
 function getKnownTripIds(){
-  try{ return JSON.parse(localStorage.getItem(KNOWN_TRIPS_KEY) || '[]'); }
+  // descarta valores que no sean un id (p. ej. null) para no romper las consultas .in('id', ...)
+  try{
+    const ids = JSON.parse(localStorage.getItem(KNOWN_TRIPS_KEY) || '[]');
+    return Array.isArray(ids) ? ids.filter(x => typeof x === 'string' && x && x !== 'null' && x !== 'undefined') : [];
+  }
   catch(e){ return []; }
 }
 function rememberTrip(id){
+  if(typeof id !== 'string' || !id) return;
   const ids = getKnownTripIds();
   if(!ids.includes(id)){ ids.push(id); localStorage.setItem(KNOWN_TRIPS_KEY, JSON.stringify(ids)); }
 }

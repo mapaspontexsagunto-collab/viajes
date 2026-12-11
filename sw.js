@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cuentas-viaje-v1';
+const CACHE_NAME = 'cuentas-viaje-v2';
 const ASSETS = [
   './index.html',
   './manifest.json',
